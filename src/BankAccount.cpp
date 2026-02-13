@@ -30,15 +30,34 @@ double BankAccount::verifyAmount() {
         cout << endl << "Please confirm $" << entryAmount << " is correct (Y/N): ";
         string verCheck = "N";
         cin >> verCheck;
-        if (verCheck == "Y") {
+        cin.clear();
+        string isY;
+        isY = toupper(verCheck[0]);
+        if (isY == "Y") {
             verifing = false;
         }
-        cin.clear();
     } while (verifing);
     return entryAmount;
 }
 
-void BankAccount::withdraw() {
+void BankAccount::deposit() {
+    cout << owner << " currently has a balance of $" << balance << endl;
+    double deposit = verifyAmount();
+    balance += deposit;
+}
 
+void BankAccount::withdraw() {
+    bool withdrawing = true;
+    do {
+        cout << owner << " currently has a balance of $" << balance << endl;
+        double withdrawal = verifyAmount();
+        if (withdrawal <= balance) {
+            balance -= withdrawal;
+            withdrawing = false;
+        }
+        else {
+            cout << "Invalid withdrawal" << endl;
+        }
+    } while (withdrawing);
 }
 
