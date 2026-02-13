@@ -40,24 +40,31 @@ double BankAccount::verifyAmount() {
     return entryAmount;
 }
 
-void BankAccount::deposit() {
+void BankAccount::deposit(double deposit) {
     cout << owner << " currently has a balance of $" << balance << endl;
-    double deposit = verifyAmount();
     balance += deposit;
+    return;
 }
 
-void BankAccount::withdraw() {
+void BankAccount::withdraw(double withdrawal) {
     bool withdrawing = true;
     do {
-        cout << owner << " currently has a balance of $" << balance << endl;
-        double withdrawal = verifyAmount();
+        cout << "The available balance is $" << balance << endl;
         if (withdrawal <= balance) {
             balance -= withdrawal;
             withdrawing = false;
         }
         else {
             cout << "Invalid withdrawal" << endl;
+            withdrawal = verifyAmount();
         }
     } while (withdrawing);
+    return;
 }
 
+void BankAccount::transferTo(BankAccount &toaccount) {
+    double transferral = verifyAmount();
+    withdraw(transferral);
+    toaccount.deposit(transferral);
+    return;
+}

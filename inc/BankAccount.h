@@ -21,7 +21,7 @@ class BankAccount{
 		double getBalance() const;
 		//functions
 		double verifyAmount();
-		void deposit();
-		void withdraw();
-		void transfer();
+		void deposit(double deposit);
+		void withdraw(double withdrawal);
+		void transferTo(BankAccount &toAccount);
 };
